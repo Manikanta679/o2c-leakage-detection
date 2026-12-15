@@ -1,0 +1,97 @@
+{
+  "files": {
+    "data/clean/o2c_leakage.db": {
+      "mtime_ns": 1791921381208329500,
+      "size": 357244928
+    },
+    "data/raw/OTC_Cases_92k.csv": {
+      "mtime_ns": 1791732811283211900,
+      "size": 24389401
+    },
+    "data/raw/OTC_Events_900k.csv": {
+      "mtime_ns": 1791732794829259200,
+      "size": 73543574
+    },
+    "data/raw/_inspected_not_used/ECB_EXR_sample.csv": {
+      "mtime_ns": 1791732918830438000,
+      "size": 213631
+    },
+    "data/raw/_inspected_not_used/ECB_eurofxref-hist.csv": {
+      "mtime_ns": 1791732812010472100,
+      "size": 733262
+    },
+    "data/raw/_inspected_not_used/SAP_O2C_Extended_Cases.csv": {
+      "mtime_ns": 1791732795340070700,
+      "size": 812804
+    },
+    "data/raw/_inspected_not_used/SAP_O2C_Extended_Events.csv": {
+      "mtime_ns": 1791732797699037000,
+      "size": 4363557
+    },
+    "data/raw/eurofxref-hist.csv": {
+      "mtime_ns": 1791732951209557200,
+      "size": 1926001
+    },
+    "data/raw/eurofxref-hist.zip": {
+      "mtime_ns": 1791732912345387600,
+      "size": 640894
+    },
+    "powerbi/O2C_Leakage.pbix": {
+      "mtime_ns": 1797326167799363300,
+      "size": 23076814
+    },
+    "powerbi/model/dim_activity.csv": {
+      "mtime_ns": 1791742238639067200,
+      "size": 556
+    },
+    "powerbi/model/dim_calendar.csv": {
+      "mtime_ns": 1791742238643784100,
+      "size": 36655
+    },
+    "powerbi/model/dim_customer.csv": {
+      "mtime_ns": 1791742238632045500,
+      "size": 142519
+    },
+    "powerbi/model/dim_delivery_block.csv": {
+      "mtime_ns": 1791742238637055200,
+      "size": 294
+    },
+    "powerbi/model/dim_geography.csv": {
+      "mtime_ns": 1791742238634054700,
+      "size": 700
+    },
+    "powerbi/model/dim_order_type.csv": {
+      "mtime_ns": 1791742238646795300,
+      "size": 52
+    },
+    "powerbi/model/dim_payment_term.csv": {
+      "mtime_ns": 1791742238636054600,
+      "size": 430
+    },
+    "powerbi/model/dim_sales_org.csv": {
+      "mtime_ns": 1791742238635053200,
+      "size": 302
+    },
+    "powerbi/model/fact_event.csv": {
+      "mtime_ns": 1791742238619718800,
+      "size": 83203545
+    },
+    "powerbi/model/mart_headline.csv": {
+      "mtime_ns": 1791742238648791500,
+      "size": 259
+    },
+    "powerbi/model/mart_leak_impact.csv": {
+      "mtime_ns": 1791742238647797600,
+      "size": 502
+    },
+    "powerbi/model/mart_order_kpi.csv": {
+      "mtime_ns": 1791744298909500300,
+      "size": 18506599
+    },
+    "powerbi/model/mart_order_kpi_full.csv": {
+      "mtime_ns": 1791744298909500300,
+      "size": 18506599
+    }
+  },
+  "legacy_db_sha256": "d0972b7e86a2477ce88f325654f10d43b97551ba039e44480bc9bfe799db1b14"
+}

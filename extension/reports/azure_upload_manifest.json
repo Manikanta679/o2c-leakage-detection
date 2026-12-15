@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-15T15:23:44Z",
+  "mode": "upload",
+  "account_url": "https://o2cleakagestorage26.blob.core.windows.net",
+  "container": "o2c-raw-data",
+  "files": [
+    {
+      "file": "OTC_Events_900k.csv",
+      "blob_name": "OTC_Events_900k.csv",
+      "source": "data/raw/OTC_Events_900k.csv",
+      "size": 73543574,
+      "sha256": "db16fedb4fe0d25b923224144b074b4b9a20bc4ecb510ebd43ad3e63f203be06",
+      "status": "uploaded",
+      "detail": "uploaded and verified by reading it back"
+    },
+    {
+      "file": "OTC_Cases_92k.csv",
+      "blob_name": "OTC_Cases_92k.csv",
+      "source": "data/raw/OTC_Cases_92k.csv",
+      "size": 24389401,
+      "sha256": "cc358153ad8ca0afe06e901c2073849d2b29011a1f5d55bbacef643f2c3d86bb",
+      "status": "uploaded",
+      "detail": "uploaded and verified by reading it back"
+    },
+    {
+      "file": "eurofxref-hist.csv",
+      "blob_name": "eurofxref-hist.csv",
+      "source": "data/raw/eurofxref-hist.csv",
+      "size": 1926001,
+      "sha256": "975b02563e7aed9ebe616c5624fe7ab12535d9e3525f8e0b479f6ef0d0149132",
+      "status": "uploaded",
+      "detail": "uploaded and verified by reading it back"
+    }
+  ]
+}

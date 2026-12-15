@@ -1,0 +1,20 @@
+# The data-quality rules implemented in Stage 4 (the SQL lives in src/o2c_ext/quality/dq.py;
+# a test checks that this list and the code agree). All rules quarantine the failing record.
+# "first kept" = for duplicates, the first occurrence stays valid, later copies are quarantined.
+
+rules:
+  - {id: DQ01, source: events,  severity: error, action: quarantine, description: "Missing sales order ID or activity"}
+  - {id: DQ02, source: events,  severity: error, action: quarantine, description: "Timestamp missing or not a valid date-time (YYYY-MM-DD HH:MM:SS.fff)"}
+  - {id: DQ03, source: events,  severity: error, action: quarantine, description: "Duplicate event: all five columns identical to an earlier row (first kept)"}
+  - {id: DQ04, source: events,  severity: error, action: quarantine, description: "Order has no matching case record"}
+  - {id: DQ05, source: cases,   severity: error, action: quarantine, description: "Missing sales order ID or customer"}
+  - {id: DQ06, source: cases,   severity: error, action: quarantine, description: "Order value missing, non-numeric or negative (zero is allowed)"}
+  - {id: DQ07, source: cases,   severity: error, action: quarantine, description: "Duplicate sales order ID (first kept)"}
+  - {id: DQ08, source: cases,   severity: error, action: quarantine, description: "Sales org or payment term not in the business rules (cannot get currency or term days)"}
+  - {id: DQ09, source: cases,   severity: error, action: quarantine, description: "Order has no events"}
+  - {id: DQ10, source: fx_csv,  severity: error, action: quarantine, description: "Exchange rate present but not a positive number ('N/A' and blank mean not published and are allowed)"}
+  - {id: DQ11, source: fx_csv,  severity: error, action: quarantine, description: "Rate date missing or not a valid date"}
+  - {id: DQ12, source: fx_csv,  severity: error, action: quarantine, description: "Duplicate rate for the same date and currency (first kept)"}
+  - {id: DQ13, source: fx_api,  severity: error, action: quarantine, description: "API exchange rate missing or not a positive number"}
+  - {id: DQ14, source: fx_api,  severity: error, action: quarantine, description: "API rate date missing or not a valid date"}
+  - {id: DQ15, source: fx_api,  severity: error, action: quarantine, description: "Duplicate API rate for the same date and currency (first kept)"}

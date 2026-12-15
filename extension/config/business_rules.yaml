@@ -1,0 +1,103 @@
+# Business rules for the extension pipeline.
+# Values are COPIED from the existing project as reference (sql/01_load_and_build.py,
+# sql/02_build_star.sql, sql/03_metrics.sql). The legacy files are not imported or run.
+# Stage 7 reconciliation decides whether the extension reproduces the legacy numbers.
+
+metrics:
+  snapshot_date: "2024-10-28"      # last event date in the log (03_metrics.sql)
+  days_per_year: 365.0             # cash-locked = value x extra days / 365
+  cost_of_capital: 0.06
+  billing_lag_threshold_days: 1    # invoice >= 1 day after goods issue (02_build_star.sql)
+
+calendar:
+  start: "2021-12-01"
+  end: "2024-12-31"
+
+happy_path_activities:
+  - Receive Purchase Order
+  - Create Sales Order
+  - Create Delivery
+  - Create Shipment
+  - Confirmed Delivery Date
+  - Issue Goods
+  - Create Invoice
+  - Invoice Due Date
+  - Clear Invoice
+
+rework_activities:
+  - Change Net Price in Sales Order
+  - Change Manual Price in Sales Order
+  - Change Material in Sales Order
+  - Reject Sales Order
+  - Cancel Sales Order Rejection
+
+credit_hold_blocks:
+  - Credit Limit
+  - Block for Compliance
+
+activities:            # activity: [stage_group, is_happy_path]
+  Receive Purchase Order: [order, 1]
+  Create Sales Order: [order, 1]
+  Create Delivery: [fulfilment, 1]
+  Create Shipment: [fulfilment, 1]
+  Confirmed Delivery Date: [fulfilment, 1]
+  Issue Goods: [fulfilment, 1]
+  Create Invoice: [billing, 1]
+  Invoice Due Date: [cash, 1]
+  Clear Invoice: [cash, 1]
+  Deactivate Delivery Block: [hold, 0]
+  Deactivate Billing Block: [hold, 0]
+  Change Net Price in Sales Order: [rework, 0]
+  Change Manual Price in Sales Order: [rework, 0]
+  Change Material in Sales Order: [rework, 0]
+  Reject Sales Order: [rework, 0]
+  Cancel Sales Order Rejection: [rework, 0]
+
+payment_terms:         # term: [term_days, term_method]
+  30 days from date of invoice: [30, from_invoice]
+  45 days from date of invoice: [45, from_invoice]
+  60 days from date of invoice: [60, from_invoice]
+  90 days from date of invoice: [90, from_invoice]
+  30 days end of month: [30, end_of_month]
+  45 days end of month: [45, end_of_month]
+  60 days end of month: [60, end_of_month]
+  90 days end of month: [90, end_of_month]
+  Cash in advance: [0, cash_in_advance]
+  Free of charge: [0, free]
+
+delivery_blocks:       # block: [is_hold, hold_class]
+  No block: [0, none]
+  Credit Limit: [1, credit]
+  Block for Compliance: [1, compliance]
+  Customer Service Block: [1, service]
+  Political Reasons: [1, other]
+  Unconfirmed Block: [1, other]
+  Incoterm: [1, other]
+  Sales Control: [1, other]
+  Pre-Sample Needed: [1, other]
+  Change in Quantity: [1, other]
+
+# Countries not listed here are EMEA (legacy: REGION.get(country, "EMEA")).
+region_overrides:
+  AMER: [USA, Mexico, Canada, Brazil, Colombia]
+  APAC: [China, India, Malaysia, Australia, Singapore, Indonesia, South Korea, New Zealand]
+default_region: EMEA
+
+sales_org_currency:    # sales org -> ISO currency (the raw order has no currency)
+  United Kingdom: GBP
+  USA: USD
+  United States: USD
+  Germany: EUR
+  Belgium: EUR
+  The Netherlands: EUR
+  Italy: EUR
+  Ireland: EUR
+  Austria: EUR
+  France: EUR
+  Spain: EUR
+  Norway: NOK
+  India: INR
+  Malaysia: MYR
+  Mexico: MXN
+  Australia: AUD
+  South Korea: KRW

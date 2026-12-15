@@ -1,0 +1,10 @@
+# Direct dependencies, pinned to the versions the verified test run used (581 tests passed).
+duckdb==2.0.1
+pymongo==4.20.3
+dnspython==2.9.2
+azure-storage-blob==12.31.1
+azure-identity==1.27.1
+pytest==9.2.0
+python-dotenv==1.2.4
+PyYAML==6.0.5
+requests==2.34.2

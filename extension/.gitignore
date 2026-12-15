@@ -1,0 +1,25 @@
+# Virtual environment and secrets
+.venv/
+.env
+
+# Local databases and generated data
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.parquet
+lakehouse/*
+!lakehouse/.gitkeep
+
+# Simulated cloud storage / document store
+local_cloud/*
+!local_cloud/.gitkeep
+
+# Quarantine outputs (rejected rows)
+quarantine_out/*
+!quarantine_out/.gitkeep
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
