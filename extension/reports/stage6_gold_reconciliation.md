@@ -1,7 +1,7 @@
 # Stage 6: Gold layer and reconciliation with the legacy marts
 
 Result: **ALL CHECKS PASSED** (77 of 77)
-Build: `gold-20261215T164746-4384` (from Silver build `silver-20261215T164739-5517`, FX source `csv`)
+Build: `gold-20261216T190910-17e3` (from Silver build `silver-20261216T190903-e1ad`, FX source `csv`)
 
 ## Gold tables
 
@@ -127,7 +127,7 @@ What changes in Gold compared with legacy:
 | mart_leak_impact rank 1 orders_flagged == sum(flag_billing_lag) | 18915 | 18915 | PASS |  |
 | mart_leak_impact rank 2 orders_flagged == sum(flag_dispute_rework) | 22474 | 22474 | PASS |  |
 | mart_leak_impact rank 3 orders_flagged == sum(flag_hold) | 6482 | 6482 | PASS |  |
-| Gold built from the latest Silver build | silver-20261215T164739-5517 | silver-20261215T164739-5517 | PASS |  |
+| Gold built from the latest Silver build | silver-20261216T190903-e1ad | silver-20261216T190903-e1ad | PASS |  |
 | dim_activity: same columns as legacy | [] | [] | PASS | extra in Gold: [] |
 | dim_activity: rows and values identical to legacy | (0, 0, 0) | (0, 0, 0) | PASS | 16 legacy rows / 16 Gold rows, 3 columns compared |
 | dim_customer: same columns as legacy | [] | [] | PASS | extra in Gold: [] |
